@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+ <path d="M0 470 Q 100 430 200 455 T 400 440 V520 H0Z" fill="#ffffff"/>
+ <path d="M0 490 Q 120 470 240 488 T 400 480 V520 H0Z" fill="#dfe7fb"/>
+ <rect x="110" y="330" width="180" height="140" fill="#c8d2ea"/>
+ <rect x="110" y="330" width="180" height="20" fill="#9aa8cc"/>
+ <g fill="#3a4a80"><rect x="130" y="370" width="30" height="34"/><rect x="185" y="370" width="30" height="34"/><rect x="240" y="370" width="30" height="34"/><rect x="180" y="420" width="40" height="50"/></g>
+ <g stroke="#e9eefb" stroke-width="9" stroke-linecap="round" fill="none">
+  <path d="M150 330 L190 70 M250 330 L210 70"/>
+  <path d="M157 285 L243 285 M164 235 L236 235 M172 185 L228 185 M180 135 L220 135"/>
+  <path d="M157 285 L236 235 M243 285 L164 235 M164 235 L228 185 M236 235 L172 185 M172 185 L220 135 M228 185 L180 135"/>
+ </g>
+ <rect x="178" y="56" width="44" height="18" rx="4" fill="#e9eefb"/>
+ <polygon points="200,6 209,32 236,32 214,48 222,74 200,58 178,74 186,48 164,32 191,32" fill="#e63946"/>
+ <line x1="200" y1="74" x2="200" y2="330" stroke="#ffd92e" stroke-width="4" stroke-dasharray="10 8"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420">
+ <defs><clipPath id="c"><rect x="0" y="80" width="700" height="340" rx="30"/></clipPath></defs>
+ <g clip-path="url(#c)">
+  <rect x="0" y="80" width="700" height="70" fill="#6b8be8"/>
+  <rect x="0" y="150" width="700" height="80" fill="#4a6fd8"/>
+  <rect x="0" y="230" width="700" height="90" fill="#2e4fb8"/>
+  <rect x="0" y="320" width="700" height="100" fill="#1a3290"/>
+  <path d="M0 150 Q 175 135 350 152 T 700 145 V 152 H0Z" fill="#6b8be8"/>
+  <path d="M0 230 Q 175 245 350 228 T 700 236 V 230 H0Z" fill="#4a6fd8"/>
+  <g fill="#ffffff" opacity=".12"><circle cx="90" cy="190" r="14"/><circle cx="560" cy="270" r="22"/><circle cx="200" cy="360" r="18"/><circle cx="470" cy="120" r="10"/><circle cx="620" cy="380" r="12"/></g>
+  <rect x="343" y="80" width="14" height="330" fill="#05081c"/>
+  <polygon points="338,405 362,405 350,420" fill="#ffd92e"/>
+ </g>
+ <rect x="0" y="76" width="700" height="8" rx="4" fill="#fff"/>
+ <g stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none">
+  <path d="M310 80 L350 4 L390 80 M322 56 L378 56 M334 32 L366 32 M318 72 L374 40 M382 72 L326 40"/>
+ </g>
+ <g stroke="#fff" stroke-opacity=".7" stroke-width="4">
+  <line x1="600" y1="150" x2="640" y2="150"/><line x1="600" y1="230" x2="640" y2="230"/><line x1="600" y1="320" x2="640" y2="320"/>
+ </g>
+</svg>

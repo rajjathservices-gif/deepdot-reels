@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380">
+ <defs>
+  <radialGradient id="rust" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#c4703a"/><stop offset=".6" stop-color="#8f4a26"/><stop offset="1" stop-color="#5a2c18"/></radialGradient>
+ </defs>
+ <polygon points="20,250 250,150 480,250 250,370" fill="#8b93a8"/>
+ <polygon points="20,250 250,370 250,380 20,260" fill="#5d6478"/>
+ <polygon points="480,250 250,370 250,380 480,260" fill="#6f778c"/>
+ <g fill="#ffffff" opacity=".08"><circle cx="120" cy="260" r="20"/><circle cx="380" cy="280" r="26"/></g>
+ <ellipse cx="250" cy="262" rx="150" ry="74" fill="#3d1f12"/>
+ <rect x="100" y="222" width="300" height="40" fill="#6e3820"/>
+ <ellipse cx="250" cy="222" rx="150" ry="74" fill="url(#rust)"/>
+ <ellipse cx="250" cy="222" rx="110" ry="54" fill="none" stroke="#5a2c18" stroke-width="6"/>
+ <g fill="#d99a5f" stroke="#4a2414" stroke-width="3">
+  <circle cx="250" cy="156" r="9"/><circle cx="250" cy="288" r="9"/><circle cx="108" cy="222" r="9"/><circle cx="392" cy="222" r="9"/>
+  <circle cx="150" cy="175" r="9"/><circle cx="350" cy="175" r="9"/><circle cx="150" cy="269" r="9"/><circle cx="350" cy="269" r="9"/>
+ </g>
+ <g fill="#3d1f12" opacity=".55"><ellipse cx="200" cy="210" rx="30" ry="12"/><ellipse cx="300" cy="240" rx="22" ry="9"/><ellipse cx="270" cy="195" rx="14" ry="6"/></g>
+ <path d="M240 180 l12 -8 M262 186 l-6 12" stroke="#f0b47a" stroke-width="5" stroke-linecap="round"/>
+</svg>

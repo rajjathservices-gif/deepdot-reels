@@ -1,0 +1,60 @@
+@font-face { font-family: "Reel"; src: url(fonts/Poppins-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Reel"; src: url(fonts/Poppins-Medium.ttf); font-weight: 500; }
+@font-face { font-family: "ReelSerif"; src: url(fonts/CrimsonText-SemiBoldItalic.ttf); font-style: italic; }
+@font-face { font-family: "ReelMono"; src: url(fonts/DejaVuSansMono.ttf); }
+
+:root {
+  --bg1: #2a55dd; --bg2: #3b6cf2; --grid: rgba(255,255,255,.06);
+  --ink: #fff; --accent: #ffd92e; --accent-ink: #141414; --serif: #f6e7a6;
+  --card: #15171c; --card-line: #2a2d35; --muted: #8b93a7; --good: #34c759; --bad: #ff4d6a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: "Reel", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+#stage { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, var(--bg2), var(--bg1)); }
+#grid { position: absolute; inset: -200px;
+  background-image: linear-gradient(var(--grid) 2px, transparent 2px), linear-gradient(90deg, var(--grid) 2px, transparent 2px);
+  background-size: 120px 120px; }
+#vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(90% 70% at 50% 45%, transparent 55%, rgba(0,0,30,.35)); }
+
+.scene { position: absolute; inset: 0; will-change: transform, opacity; }
+
+/* top label: icon + title */
+.label { position: absolute; left: 0; right: 0; top: 230px; display: flex; justify-content: center; align-items: center; gap: 22px;
+  font-size: 66px; font-weight: 700; letter-spacing: -1px; text-shadow: 0 4px 18px rgba(0,0,40,.25); }
+.label .ic { width: 84px; height: 84px; border-radius: 20px; background: #fff; display: grid; place-items: center; font-size: 52px;
+  box-shadow: 0 6px 20px rgba(0,0,40,.25); }
+
+/* generic card (window chrome) */
+.card { position: absolute; left: 90px; right: 90px; top: 400px; background: var(--card); border-radius: 26px;
+  border: 2px solid var(--card-line); box-shadow: 0 30px 80px rgba(0,0,40,.45); overflow: hidden; }
+.card .chrome { height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 2px solid var(--card-line); }
+.card .chrome i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+.card .chrome i:nth-child(1){background:#ff5f57} .card .chrome i:nth-child(2){background:#febc2e} .card .chrome i:nth-child(3){background:#28c840}
+.card .chrome .url { flex: 1; text-align: center; color: var(--muted); font-size: 24px; font-weight: 500; margin-right: 80px;
+  background: #1f2229; border-radius: 10px; padding: 6px 0; }
+.card .body { padding: 40px 44px; }
+.handles::before, .handles::after { content: ""; }
+.sel { position: absolute; border: 3px solid rgba(255,255,255,.9); pointer-events: none; }
+.sel b { position: absolute; width: 18px; height: 18px; background: #fff; border-radius: 4px; }
+
+/* captions */
+#captions { position: absolute; left: 60px; right: 60px; top: 1330px; text-align: center; font-size: 76px; font-weight: 700;
+  line-height: 1.25; letter-spacing: -1px; text-shadow: 0 4px 20px rgba(0,0,40,.35); }
+#captions .w { display: inline-block; margin: 0 .13em; transform-origin: 50% 70%; }
+#captions .w.hl { background: var(--accent); color: var(--accent-ink); padding: 0 .16em; border-radius: 8px; text-shadow: none; }
+#captions .w.it { font-family: "ReelSerif", serif; font-style: italic; font-weight: 400; color: var(--serif); font-size: 1.12em; letter-spacing: 0; }
+
+/* text helpers */
+.big { font-size: 210px; font-weight: 700; letter-spacing: -8px; line-height: 1; text-align: center; text-shadow: 0 10px 40px rgba(0,0,40,.3); }
+.sub { font-size: 44px; font-weight: 500; text-align: center; opacity: .9; }
+.mono { font-family: "ReelMono", monospace; }
+.center { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+.pill { display: inline-block; background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 4px 20px; font-weight: 700; }
+.check { display: flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 500; margin: 18px 0; }
+.check .tick { width: 50px; height: 50px; border-radius: 50%; background: var(--good); display: grid; place-items: center; font-size: 32px; color: #fff; }
+.media { position: absolute; overflow: hidden; border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,40,.45); background: #111; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; }

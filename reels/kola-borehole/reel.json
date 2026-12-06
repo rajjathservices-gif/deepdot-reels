@@ -1,0 +1,355 @@
+{
+ "handle": "@deepdot.facts",
+ "title": "The deepest hole ever dug",
+ "slug": "kola-borehole",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+  "https://www.atlasobscura.com/places/kola-superdeep-borehole",
+  "https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/"
+ ],
+ "lines": [
+  {
+   "text": "This is the *deepest hole* humans have ever dug.",
+   "scene": {
+    "type": "media",
+    "label": {
+     "icon": "🕳️",
+     "text": "Kola Borehole"
+    },
+    "transition": "fade",
+    "src": "assets/lid.jpg",
+    "box": [
+     60,
+     420,
+     960,
+     780
+    ],
+    "badge": "📍 Kola Peninsula, Russia",
+    "badgeAt": 0.9
+   }
+  },
+  {
+   "text": "And it's only _nine inches_ wide.",
+   "scene": {
+    "type": "circles",
+    "byArea": false,
+    "maxSize": 430,
+    "items": [
+     {
+      "label": "*The hole*",
+      "sub": "23 cm",
+      "value": 23,
+      "at": 0.1,
+      "img": "assets/hole_top.svg"
+     },
+     {
+      "label": "Dinner plate",
+      "sub": "27 cm",
+      "value": 27,
+      "ring": true,
+      "at": "w:wide",
+      "img": "assets/plate.svg"
+     }
+    ]
+   }
+  },
+  {
+   "text": "But it goes down *12,262 meters.*",
+   "scene": {
+    "type": "bignumber",
+    "value": 12262,
+    "suffix": " m",
+    "sub": "straight down",
+    "showAt": 0.1,
+    "at": "w:down",
+    "dur": 1.5,
+    "note": "40,230 ft",
+    "noteAt": "w:meters+0.3",
+    "top": 440,
+    "art": {
+     "src": "assets/depth.svg",
+     "box": [
+      140,
+      860,
+      800,
+      440
+     ],
+     "at": 0.3
+    }
+   }
+  },
+  {
+   "text": "Drop _Mount Everest_ in upside down, and the peak still sits *3 kilometers* underground.",
+   "scene": {
+    "type": "html",
+    "html": "<svg width='1080' height='1920' style='position:absolute;inset:0'><defs><linearGradient id='e2' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1d3db0'/><stop offset='1' stop-color='#0b1a5c'/></linearGradient></defs><rect x='0' y='474' width='1080' height='800' fill='url(#e2)'/><rect x='0' y='468' width='1080' height='8' fill='#fff' opacity='.85'/><rect class='shaft' x='250' y='476' width='80' height='0' fill='#05081c'/><g class='mtn' style='transform-box:fill-box;transform-origin:center'><clipPath id='mclip'><polygon points='520,476 920,476 720,1037'/></clipPath><g clip-path='url(#mclip)'><image href='{{base}}assets/everest.jpg' x='426' y='361' width='640' height='981' preserveAspectRatio='none' transform='rotate(180 720 756.5)'/></g><polygon points='520,476 920,476 720,1037' fill='none' stroke='#fff' stroke-width='5' stroke-linejoin='round'/></g><line class='dash' x1='340' y1='1037' x2='705' y2='1037' stroke='#ffd92e' stroke-width='5' stroke-dasharray='14 10'/><path class='brk' d='M345 1040 h18 v211 h-18' stroke='#ffd92e' stroke-width='6' fill='none'/></svg><div style='position:absolute;left:150px;top:400px;width:280px;text-align:center;font-size:38px' class='l1'>Kola hole</div><div style='position:absolute;left:520px;top:400px;width:400px;text-align:center;font-size:38px' class='l2'>🏔️ Everest, flipped</div><div class='l3' style='position:absolute;left:30px;top:1205px;width:210px;text-align:right;font-size:40px'>12,262 m</div><div class='l4' style='position:absolute;left:750px;top:1010px;font-size:40px'>8,849 m</div><div class='l5' style='position:absolute;left:380px;top:1110px;font-size:40px'><span class='pill'>3.4 km to spare</span></div>",
+    "anims": [
+     {
+      "sel": ".l1",
+      "at": 0.05,
+      "dur": 0.35,
+      "from": {
+       "opacity": 0,
+       "y": -15
+      },
+      "to": {
+       "opacity": 1,
+       "y": 0
+      }
+     },
+     {
+      "sel": ".shaft",
+      "at": 0.1,
+      "dur": 1.3,
+      "ease": "inOut",
+      "from": {
+       "@height": 0
+      },
+      "to": {
+       "@height": 778
+      }
+     },
+     {
+      "sel": ".l3",
+      "at": 1.1,
+      "dur": 0.35,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "x": -20
+      },
+      "to": {
+       "opacity": 1,
+       "x": 0
+      }
+     },
+     {
+      "sel": ".mtn",
+      "at": "w:everest",
+      "dur": 1.0,
+      "ease": "back",
+      "from": {
+       "rotate": 180,
+       "y": -620,
+       "opacity": 0
+      },
+      "to": {
+       "rotate": 0,
+       "y": 0,
+       "opacity": 1
+      }
+     },
+     {
+      "sel": ".l2",
+      "at": "w:everest+0.4",
+      "dur": 0.35,
+      "from": {
+       "opacity": 0,
+       "y": -15
+      },
+      "to": {
+       "opacity": 1,
+       "y": 0
+      }
+     },
+     {
+      "sel": ".l4",
+      "at": "w:peak",
+      "dur": 0.35,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "x": -20
+      },
+      "to": {
+       "opacity": 1,
+       "x": 0
+      }
+     },
+     {
+      "sel": ".dash",
+      "at": "w:peak",
+      "dur": 0.6,
+      "from": {
+       "opacity": 0
+      },
+      "to": {
+       "opacity": 1
+      }
+     },
+     {
+      "sel": ".brk",
+      "at": "w:kilometers-0.4",
+      "dur": 0.4,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "scaleY": 0
+      },
+      "to": {
+       "opacity": 1,
+       "scaleY": 1
+      }
+     },
+     {
+      "sel": ".l5",
+      "at": "w:kilometers-0.2",
+      "dur": 0.5,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "scale": 0.4
+      },
+      "to": {
+       "opacity": 1,
+       "scale": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "text": "The Soviets started drilling in _1970._",
+   "scene": {
+    "type": "bignumber",
+    "label": {
+     "icon": "🛠️",
+     "text": "The dig"
+    },
+    "from": 1970,
+    "value": 1989,
+    "comma": false,
+    "showAt": 0.1,
+    "at": "w:took",
+    "dur": 1.4,
+    "ease": "inOut",
+    "sub": "started in 1970",
+    "note": "19 years of drilling",
+    "noteAt": "w:years",
+    "top": 440,
+    "art": {
+     "src": "assets/kola_site.jpg",
+     "box": [
+      140,
+      880,
+      800,
+      420
+     ],
+     "at": 0.3,
+     "frame": true,
+     "pos": "55% 45%"
+    }
+   }
+  },
+  {
+   "text": "It took *19 years* to get that deep."
+  },
+  {
+   "text": "Down there, the rock hit _180°C,_ nearly *double* what they expected.",
+   "scene": {
+    "type": "meter",
+    "label": {
+     "icon": "🌡️",
+     "text": "The heat"
+    },
+    "value": 180,
+    "max": 200,
+    "unit": "°C",
+    "at": "w:180",
+    "dur": 1.2,
+    "ref": {
+     "value": 100,
+     "label": "expected: ~100°C",
+     "at": "w:expected"
+    },
+    "text": "at the bottom of the hole",
+    "top": 420,
+    "art": {
+     "src": "assets/hotrock.svg",
+     "box": [
+      190,
+      990,
+      700,
+      320
+     ],
+     "at": "w:180",
+     "anim": "float"
+    }
+   }
+  },
+  {
+   "text": "The drill couldn't take the heat, so in *1992,* they stopped.",
+   "scene": {
+    "type": "title",
+    "label": {
+     "icon": "🛑",
+     "text": "1992"
+    },
+    "title": "Drilling *stopped.*",
+    "at": 0.1,
+    "sub": "The site was later abandoned.",
+    "subAt": "w:stopped",
+    "top": 470,
+    "art": {
+     "src": "assets/drillbit.jpg",
+     "box": [
+      190,
+      880,
+      700,
+      400
+     ],
+     "at": "w:drill",
+     "frame": true
+    }
+   }
+  },
+  {
+   "text": "And after all that, they got *0.2%* of the way to Earth's center.",
+   "scene": {
+    "type": "meter",
+    "label": {
+     "icon": "🌍",
+     "text": "The big picture"
+    },
+    "value": 0.19,
+    "decimals": 2,
+    "max": 100,
+    "unit": "%",
+    "at": "w:02",
+    "dur": 1.0,
+    "color": "#ffd92e",
+    "ref": {
+     "value": 100,
+     "label": "Earth's core: 6,371 km down",
+     "at": "w:center"
+    },
+    "text": "of the way to Earth's center",
+    "top": 420,
+    "art": {
+     "src": "assets/earth.svg",
+     "box": [
+      340,
+      940,
+      380,
+      380
+     ],
+     "at": 0.2,
+     "anim": "spin"
+    }
+   }
+  },
+  {
+   "text": "Follow for more facts that sound _fake._",
+   "scene": {
+    "type": "cta",
+    "label": null,
+    "pre": "follow for more",
+    "word": "@deepdot.facts",
+    "at": "w:follow",
+    "sub": "facts that sound *fake*",
+    "subAt": "w:fake",
+    "size": 100
+   }
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+"""Synthesize the default sound-effect kit (whoosh, pop, tick, riser, thud) into engine/sfx/.
+No downloads needed. Drop your own .wav files with the same names into a reel's sounds/ folder
+(e.g. from Openverse or freesound) to override them for that reel."""
+import wave, pathlib
+import numpy as np
+
+SR = 48000
+OUT = pathlib.Path(__file__).resolve().parent.parent / "engine" / "sfx"
+rng = np.random.default_rng(7)
+
+
+def save(name, x):
+    x = x / (np.max(np.abs(x)) + 1e-9) * 0.9
+    OUT.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(OUT / f"{name}.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
+
+
+def env(n, a, r):
+    t = np.linspace(0, 1, n)
+    return np.minimum(1, t / max(a, 1e-4)) * np.exp(-np.maximum(0, t - a) * r)
+
+
+def bandsweep(noise, f0, f1, q=6):
+    # cheap time-varying band-pass via FFT blocks
+    out = np.zeros_like(noise); blk = 1024
+    for i in range(0, len(noise), blk // 2):
+        seg = noise[i:i + blk]
+        if len(seg) < 8: break
+        win = np.hanning(len(seg)); F = np.fft.rfft(seg * win)
+        f = np.fft.rfftfreq(len(seg), 1 / SR); p = i / len(noise)
+        fc = f0 * (f1 / f0) ** p; bw = fc / q * 3
+        F *= np.exp(-((f - fc) / bw) ** 2)
+        out[i:i + len(seg)] += np.fft.irfft(F, len(seg))
+    return out
+
+
+def whoosh():
+    n = int(SR * .45); x = bandsweep(rng.standard_normal(n), 300, 4000)
+    t = np.linspace(0, 1, n); return x * np.sin(np.pi * t) ** 1.5
+
+
+def pop():
+    n = int(SR * .12); t = np.arange(n) / SR
+    f = 900 * np.exp(-t * 30) + 380
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .03, 25)
+
+
+def tick():
+    n = int(SR * .035); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 2400 * t) + .4 * rng.standard_normal(n)) * env(n, .02, 60)
+
+
+def riser():
+    n = int(SR * 1.2); x = bandsweep(rng.standard_normal(n), 200, 6000, 4)
+    t = np.linspace(0, 1, n); return x * t ** 2
+
+
+def thud():
+    n = int(SR * .5); t = np.arange(n) / SR
+    f = 120 * np.exp(-t * 8) + 40
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .01, 9)
+
+
+if __name__ == "__main__":
+    for fn in (whoosh, pop, tick, riser, thud):
+        save(fn.__name__, fn())
+    print("wrote", sorted(p.name for p in OUT.glob("*.wav")))
