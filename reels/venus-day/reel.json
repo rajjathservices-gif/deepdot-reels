@@ -1,0 +1,40 @@
+{
+ "handle": "@deepdot.facts",
+ "title": "A day on Venus is longer than its year",
+ "slug": "venus-day",
+ "sources": [
+  "https://science.nasa.gov/venus/facts",
+  "https://spaceplace.nasa.gov/all-about-venus/",
+  "https://www.nationalgeographic.com/science/space/solar-system/venus/"
+ ],
+ "lines": [
+  {"text": "On Venus, a *day* lasts longer than a _year._",
+   "scene": {"type": "title", "label": {"icon": "🪐", "text": "Venus"}, "title": "A *day* is longer than a _year_", "at": 0.1, "top": 470,
+    "art": {"src": "assets/venus.svg", "box": [290, 880, 500, 500], "at": "w:year", "anim": "pop"}}},
+  {"text": "One spin takes *243* Earth days.",
+   "scene": {"type": "bignumber", "value": 243, "from": 0, "showAt": 0.1, "at": "w:243", "dur": 1.2, "sub": "Earth days for one spin", "top": 440, "label": {"icon": "🔄", "text": "One day"},
+    "art": {"src": "assets/venus.svg", "box": [340, 900, 400, 400], "at": 0.2, "anim": "spin"}}},
+  {"text": "One trip around the Sun takes only *225* days.",
+   "scene": {"type": "bignumber", "value": 225, "from": 0, "showAt": 0.1, "at": "w:225", "dur": 1.0, "sub": "Earth days for one year", "top": 440, "label": {"icon": "☀️", "text": "One year"},
+    "art": {"src": "assets/sun.svg", "box": [340, 900, 400, 400], "at": 0.2, "anim": "pop"}}},
+  {"text": "So Venus finishes a *year* before it finishes one _day._",
+   "scene": {"type": "bars", "label": {"icon": "⚖️", "text": "Earth days"}, "direction": "right",
+    "items": [{"label": "Year", "value": 225, "display": "225", "color": "#ffd92e", "at": 0.2}, {"label": "Day", "value": 243, "display": "243", "color": "#ffffff", "at": "w:day"}]}},
+  {"text": "It also spins _backwards._",
+   "scene": {"type": "html", "label": {"icon": "↩️", "text": "Backwards"},
+    "html": "<img class='pl' src='{{base}}assets/venus.svg' style='position:absolute;left:290px;top:560px;width:500px'><div class='t' style='position:absolute;left:0;width:1080px;top:1120px;text-align:center;font-size:90px;font-weight:800'>⟲ reverse spin</div>",
+    "anims": [{"sel": ".pl", "at": 0.1, "dur": 2.5, "ease": "linear", "from": {"rotate": 0}, "to": {"rotate": -360}}, {"sel": ".t", "at": "w:backwards", "dur": 0.4, "ease": "back", "from": {"opacity": 0, "scale": 0.5}, "to": {"opacity": 1, "scale": 1}}]}},
+  {"text": "So the Sun rises in the *west.*",
+   "scene": {"type": "html", "label": {"icon": "🌅", "text": "Sunrise"},
+    "html": "<div style='position:absolute;left:90px;top:1150px;font-size:70px;font-weight:800'>EAST</div><div style='position:absolute;right:90px;top:1150px;font-size:70px;font-weight:800'>WEST</div><div style='position:absolute;left:90px;top:1130px;width:900px;height:6px;background:#fff'></div><img class='sun' src='{{base}}assets/sun.svg' style='position:absolute;left:640px;top:820px;width:300px'>",
+    "anims": [{"sel": ".sun", "at": "w:rises", "dur": 1.2, "ease": "out", "from": {"y": 300, "opacity": 0}, "to": {"y": 0, "opacity": 1}}]}},
+  {"text": "The surface is about *470* degrees Celsius.",
+   "scene": {"type": "meter", "label": {"icon": "🌡️", "text": "Surface heat"}, "value": 470, "max": 500, "unit": "°C", "at": "w:470", "dur": 1.2, "text": "average surface temperature", "top": 420, "color": "#ff6a3d"}},
+  {"text": "Hot enough to melt _lead._",
+   "scene": {"type": "meter", "label": {"icon": "🔥", "text": "Hotter than lead melts"}, "value": 470, "max": 500, "unit": "°C", "at": 0.1, "dur": 0.1, "ref": {"value": 327, "label": "lead melts: 327°C", "at": "w:melt"}, "text": "Venus vs lead", "top": 420, "color": "#ff6a3d"}},
+  {"text": "Earth spins once in 24 hours. Venus takes *243 days.*",
+   "scene": {"type": "circles", "byArea": false, "maxSize": 400, "items": [{"label": "Earth", "sub": "1 day", "value": 1, "at": 0.1}, {"label": "*Venus*", "sub": "243 days", "value": 243, "at": "w:venus", "ring": true}]}},
+  {"text": "Follow for more facts that sound fake.",
+   "scene": {"type": "cta", "label": null, "pre": "follow for more", "word": "@deepdot.facts", "size": 100, "sub": "facts that sound *fake*"}}
+ ]
+}
