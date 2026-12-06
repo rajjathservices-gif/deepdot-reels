@@ -37,8 +37,3 @@ Optional extras:
 - Add Blender renders or clips to `assets/` and use them in `media` scenes.
 
 The example is `reels/kola-borehole`. It's ready to render once you add the voice.
-
-## Fully automatic mode
-See **SETUP.md**: GitHub Actions runs Claude Code every morning to research, write, voice (free Edge neural
-voice via `tools/tts.py`) and render a reel, then publishes it as a GitHub Release. The kola-borehole example
-keeps its script and drawings; its photos and voice were left out of this public package.

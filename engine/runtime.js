@@ -135,6 +135,21 @@
     D.timings = T;
     const stage = document.getElementById('stage');
     if (D.theme) for (const k in D.theme) stage.style.setProperty('--' + k, D.theme[k]);
+    stage.classList.toggle('look-space', D.look === 'space');
+    const sf = document.getElementById('stars');
+    if (sf) {
+      sf.innerHTML = '';
+      if (D.look === 'space') { // deterministic twinkling starfield
+        let seed = 7, h = '';
+        const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        for (let i = 0; i < 260; i++) {
+          const r = rnd() < .9 ? .8 + rnd() * 1.6 : 2.2 + rnd() * 1.8;
+          h += `<circle cx="${(rnd() * 1180 - 50).toFixed(0)}" cy="${(rnd() * 2020 - 50).toFixed(0)}" r="${r.toFixed(1)}" fill="${rnd() < .15 ? '#bcd7ff' : '#fff'}" data-p="${(rnd() * 6.28).toFixed(2)}" data-s="${(.6 + rnd() * 2).toFixed(2)}" data-d="${r > 2 ? 1 : .4}"/>`;
+        }
+        sf.innerHTML = `<svg width="1080" height="1920">${h}</svg>`;
+        D._stars = [...sf.querySelectorAll('circle')].map(c => [c, +c.dataset.p, +c.dataset.s, +c.dataset.d]);
+      } else D._stars = null;
+    }
     grid = document.getElementById('grid');
     labelLayer = document.getElementById('labels');
     capLayer = document.getElementById('captions');
@@ -175,11 +190,13 @@
         if (a.anim === 'spin') list.push({ sel, at: at0, dur: ctx.dur, ease: 'linear', from: { rotate: 0 }, to: { rotate: 8 * ctx.dur } });
         return list;
       });
-      const el = document.createElement('div'); el.className = 'scene'; el.innerHTML = artHTML + out.html; el.style.display = 'none';
+      const fx = R.buildFx ? R.buildFx([].concat(sc.spec.fx || []), ctx) : { html: '', anims: [] };
+      const el = document.createElement('div'); el.className = 'scene'; el.innerHTML = artHTML + out.html + fx.html; el.style.display = 'none';
       layer.appendChild(el);
       sc.el = el; sc.update = out.update; sc.ctx = ctx;
-      sc.anim = compileAnims(el, [...artAnims, ...(out.anims || []), ...(sc.spec.anims || [])], at);
+      sc.anim = compileAnims(el, [...artAnims, ...(out.anims || []), ...fx.anims, ...(sc.spec.anims || [])], at);
       sc.videos = [...el.querySelectorAll('video')];
+      sc.shakeKeys = new Set([].concat(sc.spec.shake || []).map(norm));
       sc.transition = sc.spec.transition || 'pop';
       // label layer: one element per scene, only re-animates when the label changes
       const lab = sc.spec.label === undefined ? (i ? scenes[i - 1].labelSpec : null) : sc.spec.label;
@@ -225,7 +242,14 @@
   /* ---------- draw a frame ---------- */
   function seek(t) {
     const waits = [];
+    const fl = document.getElementById('flash'), pb = document.getElementById('progress');
+    if (fl) { let f = 0; for (const sc of scenes) { const x = t - sc.start; if (sc.start > 0 && x >= 0 && x < .18 && sc.transition !== 'fade' && sc.spec.flash !== false) f = Math.max(f, .45 * (1 - x / .18)); } fl.style.opacity = f; }
+    if (pb) pb.style.width = (D.progress === false ? 0 : 100 * clamp(t / total)) + '%';
     grid.style.transform = `translate(${(t * 14) % 120}px, ${(t * 22) % 120}px)`;
+    if (D._stars) {
+      for (const [c, p, sp] of D._stars) c.setAttribute('opacity', (.35 + .65 * Math.abs(Math.sin(t * sp + p))).toFixed(2));
+      document.getElementById('stars').style.transform = `translate(${-t * 6}px, ${-t * 3}px)`;
+    }
     const labelsOn = new Set();
     scenes.forEach((sc, i) => {
       const out = .15, on = t >= sc.start && t < sc.end + (i < scenes.length - 1 ? out : 0);
@@ -233,11 +257,23 @@
       if (!on) return;
       const lt = t - sc.start;
       let op = 1, y = 0, s = 1;
-      if (sc.transition === 'pop') { const p = prog(lt, 0, .38, 'back'); op = clamp((lt - .06) / .16); y = lerp(90, 0, p); s = lerp(.9, 1, p); }
+      if (i === 0) { /* hook is fully on screen from frame 0 */ }
+      else if (sc.transition === 'pop') { const p = prog(lt, 0, .38, 'back'); op = clamp((lt - .06) / .16); y = lerp(90, 0, p); s = lerp(.9, 1, p); }
       else if (sc.transition === 'slide') { const p = prog(lt, 0, .4, 'expo'); y = lerp(1920, 0, p); }
       else if (sc.transition === 'fade') { op = clamp(lt / .3); }
       if (t >= sc.end) { const q = clamp((t - sc.end) / out); op *= 1 - q; s *= 1 + .06 * q; y -= 40 * q; }
       s *= 1 + .025 * clamp(lt / Math.max(1, sc.end - sc.start)); // slow push-in
+      if (D.punch !== false) { // quick zoom pulse on every highlighted word, a shake on words listed in spec.shake
+        let pz = 0, sh = 0;
+        for (const w of sc.words) {
+          const x = t - w.start; if (x < 0 || x > 1) continue;
+          const pulse = x < .07 ? x / .07 : Math.exp(-(x - .07) * 7);
+          if (w.hl) pz = Math.max(pz, pulse);
+          if (sc.shakeKeys && sc.shakeKeys.has(w.key)) sh = Math.max(sh, x < .35 ? 1 - x / .35 : 0);
+        }
+        s *= 1 + .05 * pz;
+        if (sh) y += Math.sin(t * 90) * 14 * sh, sc.el.style.left = `${Math.cos(t * 77) * 12 * sh}px`; else sc.el.style.left = '0px';
+      }
       sc.el.style.opacity = op;
       sc.el.style.transform = `translateY(${y}px) scale(${s})`;
       applyAnims(sc.anim, lt);
@@ -273,7 +309,12 @@
       for (const n of sc.anim.counts) if (n.dur >= .4) cues.push({ t: sc.start + n.start, name: 'tick', gain: .35, dur: n.dur });
       for (const s of sc.spec.sfx || []) cues.push({ t: sc.start + sc.ctx.at(s.at), name: s.name, gain: s.gain ?? .6 });
     });
-    for (const c of chunks) for (const w of c.words) if (w.hl && !(c.words.indexOf(w) && c.words[c.words.indexOf(w) - 1].hl)) cues.push({ t: w.start, name: 'pop', gain: .4 });
+    let lastBoom = -9;
+    for (const c of chunks) for (const w of c.words) {
+      if (!w.hl || (c.words.indexOf(w) && c.words[c.words.indexOf(w) - 1].hl)) continue;
+      if (/\d/.test(w.text) && w.start - lastBoom > 2.5) { cues.push({ t: Math.max(0, w.start - 1.15), name: 'riser', gain: .2 }); cues.push({ t: w.start, name: 'boom', gain: .4 }); lastBoom = w.start; }
+      else cues.push({ t: w.start, name: 'pop', gain: .35 });
+    }
     return cues.sort((a, b) => a.t - b.t);
   };
 })();

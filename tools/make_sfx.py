@@ -63,7 +63,54 @@ def thud():
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .01, 9)
 
 
+def boom():
+    """Light cinematic impact: short soft low thump + airy noise tail (not a heavy drum)."""
+    n = int(SR * .9); t = np.arange(n) / SR
+    f = 70 * np.exp(-t * 6) + 45
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 7) * .6
+    air = bandsweep(rng.standard_normal(n), 2500, 600, 3) * np.exp(-t * 5) * .5
+    return body + air
+
+
+def glitch():
+    n = int(SR * .35); x = np.zeros(n)
+    for k in range(7):
+        a = int(k * n / 7); b = a + int(n / 7 * (.4 + .5 * rng.random()))
+        f = 200 + 1800 * rng.random(); t = np.arange(b - a) / SR
+        x[a:b] = np.sign(np.sin(2 * np.pi * f * t)) * (.6 + .4 * rng.random())
+    return x * np.linspace(1, .3, n)
+
+
+def music_tense():
+    """A calm, mysterious 64-second ambient bed (loops cleanly): soft pad chords + gentle shimmer, no beat."""
+    dur = 64.0; n = int(SR * dur); t = np.arange(n) / SR
+    chords = [(220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66), (164.81, 207.65, 246.94)]  # Am F G E
+    seg = dur / 8
+    pad = np.zeros(n)
+    for k in range(8):
+        a = int(k * seg * SR); b = int((k + 1) * seg * SR); tt = np.arange(b - a) / SR
+        env = np.minimum(1, np.minimum(tt / 2.5, (seg - tt) / 2.5)) ** 1.5
+        for f in chords[k % 4]:
+            for det in (-0.6, 0.6):  # two slightly detuned voices = soft chorus
+                pad[a:b] += np.sin(2 * np.pi * (f + det) * tt) * env * .18
+                pad[a:b] += np.sin(2 * np.pi * (f / 2 + det) * tt) * env * .08
+    low = np.sin(2 * np.pi * 55 * t) * .12 * (.6 + .4 * np.sin(2 * np.pi * t / 16) ** 2)
+    shimmer = bandsweep(rng.standard_normal(n), 4000, 4000, 2) * .025 * (.5 + .5 * np.sin(2 * np.pi * t / 8))
+    x = pad + low + shimmer
+    fade = np.minimum(1, np.minimum(t / 1.0, (dur - t) / 1.0))
+    return x * fade
+
+
+def save_music(name, x):
+    MUS = OUT.parent / "music"; MUS.mkdir(parents=True, exist_ok=True)
+    x = x / (np.max(np.abs(x)) + 1e-9) * .9
+    with wave.open(str(MUS / f"{name}.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
+
+
 if __name__ == "__main__":
-    for fn in (whoosh, pop, tick, riser, thud):
+    for fn in (whoosh, pop, tick, riser, thud, boom, glitch):
         save(fn.__name__, fn())
+    save_music("_tense", music_tense())
     print("wrote", sorted(p.name for p in OUT.glob("*.wav")))

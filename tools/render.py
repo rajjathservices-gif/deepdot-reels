@@ -101,12 +101,18 @@ def main():
 
     reel = pathlib.Path(a.reel).resolve()
     data = load_data(reel)
+    if not (ENGINE / "sfx" / "boom.wav").exists() or not (ENGINE / "music").exists():
+        subprocess.run([sys.executable, str(ROOT / "tools" / "make_sfx.py")], check=True)
     voice, music = find(reel, "voice"), find(reel, "music")
+    if not music:  # pick a bed from engine/music (your own tracks first, the built-in one as fallback)
+        tracks = sorted(p for p in (ENGINE / "music").glob("*") if p.suffix.lower() in AUDIO_EXT) if (ENGINE / "music").exists() else []
+        own = [p for p in tracks if not p.name.startswith("_")]
+        pool = own or tracks
+        if pool:
+            music = pool[sum(map(ord, reel.name)) % len(pool)]
     write_preview(reel, data, voice)
     if a.preview:
         print("wrote", reel / "preview.html"); return
-    if not (ENGINE / "sfx" / "whoosh.wav").exists():
-        subprocess.run([sys.executable, str(ROOT / "tools" / "make_sfx.py")], check=True)
 
     from playwright.sync_api import sync_playwright
     scale = 0.5 if a.draft else 1
@@ -144,16 +150,36 @@ def main():
         out = reel / ("draft.mp4" if a.draft else "out.mp4")
 
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(fps), "-i", "-"]
-        mix, n = [], 1
+        dur_out = t1 - t0
         if voice:
-            cmd += ["-ss", str(t0), "-i", str(voice)]; mix.append(f"[{n}:a]volume=1.0[a{n}]"); n += 1
+            cmd += ["-ss", str(t0), "-i", str(voice)]
         if sfx:
-            cmd += ["-ss", str(t0), "-i", str(sfx)]; mix.append(f"[{n}:a]volume={0.8 if voice else 1.0}[a{n}]"); n += 1
-        if music:
-            cmd += ["-ss", str(t0), "-stream_loop", "-1", "-i", str(music)]; mix.append(f"[{n}:a]volume={0.12 if voice else 0.5},afade=t=out:st={max(0, t1 - t0 - 1.5)}:d=1.5[a{n}]"); n += 1
-        if n > 1:
-            labels = "".join(f"[a{i}]" for i in range(1, n))
-            cmd += ["-filter_complex", ";".join(mix) + f";{labels}amix=inputs={n - 1}:normalize=0:duration=first[aout]", "-map", "0:v", "-map", "[aout]", "-c:a", "aac", "-b:a", "192k"]
+            cmd += ["-ss", str(t0), "-i", str(sfx)]
+        if music and data.get("music") is not False:
+            cmd += ["-ss", str(t0), "-stream_loop", "-1", "-i", str(music)]
+        else:
+            music = None
+        f, k = [], 1
+        vi = si = mi = None
+        if voice: vi = k; k += 1
+        if sfx: si = k; k += 1
+        if music: mi = k; k += 1
+        parts = []
+        if vi:
+            f.append(f"[{vi}:a]aresample=48000,asplit=2[vo][vk]" if mi else f"[{vi}:a]aresample=48000[vo]")
+            parts.append("[vo]")
+        if si:
+            f.append(f"[{si}:a]aresample=48000,volume={0.8 if voice else 1.0}[sx]"); parts.append("[sx]")
+        if mi:
+            mv = data.get("musicVolume", 0.22 if voice else 0.5)
+            f.append(f"[{mi}:a]aresample=48000,volume={mv},afade=t=in:d=0.6,afade=t=out:st={max(0, dur_out - 1.8)}:d=1.8[mu]")
+            if vi:  # duck the music under the voice, let it swell in the pauses
+                f.append("[mu][vk]sidechaincompress=threshold=0.015:ratio=9:attack=12:release=420[mud]"); parts.append("[mud]")
+            else:
+                parts.append("[mu]")
+        if parts:
+            f.append(f"{''.join(parts)}amix=inputs={len(parts)}:normalize=0:duration=longest,alimiter=limit=0.95[aout]")
+            cmd += ["-filter_complex", ";".join(f), "-map", "0:v", "-map", "[aout]", "-c:a", "aac", "-b:a", "192k"]
         cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-t", str(t1 - t0), str(out)]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 

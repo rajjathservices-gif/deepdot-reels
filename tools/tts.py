@@ -1,28 +1,44 @@
-"""Free AI voiceover with exact word timing (Microsoft Edge neural voices, no account needed).
+"""AI voiceover with exact word timing, voiced line by line so pauses can be placed for drama.
 
-  python tools/tts.py reels/<slug>                       # default voice
-  python tools/tts.py reels/<slug> --voice en-US-AndrewNeural --rate +6%
+  python tools/tts.py reels/<slug>
+  python tools/tts.py reels/<slug> --voice en-US-AndrewNeural --rate +8%
 
-Writes voice.mp3 and timings.json into the reel folder, so render.py can run straight after.
-reel.json may set "voice" and "rate" too. If a line has a "say" field, that text is spoken
-instead of the caption text (use it for tricky pronunciations).
-Good narrator voices: en-US-AndrewNeural, en-US-ChristopherNeural, en-US-GuyNeural, en-GB-RyanNeural
+Voices:
+  - ElevenLabs (most human): used automatically when the ELEVENLABS_API_KEY environment variable is set.
+    Optional ELEVENLABS_VOICE_ID (default: Adam, pNInz6obpgDQGcFmaJgB) and ELEVENLABS_MODEL.
+  - Otherwise Microsoft Edge neural voices (free, no account). reel.json "voice"/"rate" override the default.
+
+Per line in reel.json:
+  "pause": 0.7   seconds of silence BEFORE this line (use before the twist / payoff)
+  "say":  "..."  text to speak instead of the caption text (tricky pronunciations)
+Writes voice.mp3 + timings.json into the reel folder.
 """
-import argparse, asyncio, json, pathlib, re, subprocess, sys
+import argparse, asyncio, base64, json, os, pathlib, re, subprocess, sys, tempfile, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from align import match_words, words_of  # noqa: E402
+
+SR = 44100
 
 
 def clean(text):
     return re.sub(r"[*_]", "", text).strip()
 
 
-async def synth(text, voice, rate, mp3):
+def to_wav(src, dst):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-ar", str(SR), "-ac", "1", str(dst)], check=True)
+
+
+def dur(p):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], capture_output=True, text=True)
+    return float(out.stdout.strip())
+
+
+async def edge_line(text, voice, rate, mp3):
     import edge_tts
     try:
         comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
-    except TypeError:  # edge-tts < 7 always sends word boundaries
+    except TypeError:
         comm = edge_tts.Communicate(text, voice, rate=rate)
     words = []
     with open(mp3, "wb") as f:
@@ -35,34 +51,77 @@ async def synth(text, voice, rate, mp3):
     return words
 
 
+def eleven_line(text, mp3, key):
+    voice = os.environ.get("ELEVENLABS_VOICE_ID") or "pNInz6obpgDQGcFmaJgB"
+    model = os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"
+    body = json.dumps({"text": text, "model_id": model,
+                       "voice_settings": {"stability": 0.38, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True}}).encode()
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128",
+                                 data=body, headers={"xi-api-key": key, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        res = json.loads(r.read())
+    pathlib.Path(mp3).write_bytes(base64.b64decode(res["audio_base64"]))
+    al = res.get("alignment") or res.get("normalized_alignment")
+    words, cur, s0, e0 = [], "", None, None
+    for ch, s, e in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+        if ch.isspace():
+            if cur: words.append((cur, s0, e0)); cur = ""
+            continue
+        if not cur: s0 = s
+        cur += ch; e0 = e
+    if cur: words.append((cur, s0, e0))
+    return words
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("reel")
-    ap.add_argument("--voice")
-    ap.add_argument("--rate")
+    ap.add_argument("reel"); ap.add_argument("--voice"); ap.add_argument("--rate")
     a = ap.parse_args()
     reel = pathlib.Path(a.reel)
     data = json.loads((reel / "reel.json").read_text())
+    key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     voice = a.voice or data.get("voice") or "en-US-AndrewNeural"
-    rate = a.rate or data.get("rate") or "+6%"
-    lines = [l["text"] for l in data["lines"]]
-    spoken = [clean(l.get("say") or l["text"]) for l in data["lines"]]
-    # each line ends with punctuation so the voice pauses between lines
-    text = " ".join(s if re.search(r"[.!?,]$", s) else s + "." for s in spoken)
-    mp3 = reel / "voice.mp3"
-    words = asyncio.run(synth(text, voice, rate, mp3))
-    if not words:
-        sys.exit("No word timings came back from the voice service.")
-    total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp3)],
-                                 capture_output=True, text=True).stdout.strip())
-    # match against what was actually spoken, then hand the timings to the caption words
-    timing = match_words(spoken, words, total, "edge-tts")
-    for li, (cap, spk) in enumerate(zip(lines, spoken)):
+    rate = a.rate or data.get("rate") or "+8%"
+    lines = data["lines"]
+    captions = [l["text"] for l in lines]
+    spoken = [clean(l.get("say") or l["text"]) for l in lines]
+    spoken = [s if re.search(r"[.!?,…]$", s) else s + "." for s in spoken]
+
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    pieces, all_words, cursor = [], [], 0.0
+    engine = "elevenlabs" if key else "edge-tts"
+    for i, (line, text) in enumerate(zip(lines, spoken)):
+        gap = float(line.get("pause", 0.12 if i else 0.15))
+        if gap > 0:
+            sil = tmp / f"sil{i}.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{gap:.3f}", str(sil)], check=True)
+            pieces.append(sil); cursor += gap
+        mp3 = tmp / f"l{i}.mp3"
+        if key:
+            try:
+                ws = eleven_line(text, mp3, key)
+            except Exception as e:  # fall back for this run if ElevenLabs fails
+                print(f"ElevenLabs failed ({e}); using the free voice"); key = ""; engine = "edge-tts"
+                ws = asyncio.run(edge_line(text, voice, rate, mp3))
+        else:
+            ws = asyncio.run(edge_line(text, voice, rate, mp3))
+        wav = tmp / f"l{i}.wav"; to_wav(mp3, wav)
+        d = dur(wav)
+        all_words += [(w, s + cursor, e + cursor) for w, s, e in ws]
+        pieces.append(wav); cursor += d
+    lst = tmp / "list.txt"
+    lst.write_text("".join(f"file '{p}'\n" for p in pieces))
+    out = reel / "voice.mp3"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:a", "libmp3lame", "-b:a", "192k", str(out)], check=True)
+    total = dur(out)
+
+    timing = match_words(spoken, all_words, total, engine)
+    for li, (cap, spk) in enumerate(zip(captions, spoken)):
         if len(words_of(cap)) != len(words_of(spk)):  # "say" differs from captions: spread caption words over the line
             tl = timing["lines"][li]; n = len(words_of(cap)); s, e = tl["start"], tl["end"]
             tl["words"] = [{"start": round(s + (e - s) * k / n, 3), "end": round(s + (e - s) * (k + 1) / n, 3)} for k in range(n)]
     (reel / "timings.json").write_text(json.dumps(timing, indent=1))
-    print(f"voice.mp3 + timings.json written ({voice}, {total:.1f}s, {len(words)} words)")
+    print(f"voice.mp3 + timings.json written ({engine}, {total:.1f}s, {len(all_words)} words)")
 
 
 if __name__ == "__main__":

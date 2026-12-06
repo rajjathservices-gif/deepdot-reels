@@ -58,3 +58,17 @@ body { font-family: "Reel", "Noto Color Emoji", sans-serif; color: var(--ink); -
 .check .tick { width: 50px; height: 50px; border-radius: 50%; background: var(--good); display: grid; place-items: center; font-size: 32px; color: #fff; }
 .media { position: absolute; overflow: hidden; border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,40,.45); background: #111; }
 .media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#progress { position: absolute; left: 0; top: 0; height: 10px; width: 0; background: var(--accent); box-shadow: 0 0 12px rgba(255,217,46,.6); }
+/* captions stay readable over real footage */
+#captions .w { -webkit-text-stroke: 12px rgba(0,0,20,.55); paint-order: stroke fill; }
+#captions .w.hl { -webkit-text-stroke: 0; }
+.footage { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.footage video, .footage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footage .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,20,.55) 0%, rgba(0,0,20,.05) 30%, rgba(0,0,20,.1) 55%, rgba(0,0,20,.7) 100%); }
+.footage .ftxt { position: absolute; left: 70px; right: 70px; text-align: center; font-size: 104px; font-weight: 700; line-height: 1.08; letter-spacing: -3px; text-shadow: 0 8px 40px rgba(0,0,0,.6); }
+.footage .ftxt .w { -webkit-text-stroke: 14px rgba(0,0,20,.5); paint-order: stroke fill; }
+.footage .ftxt .w.hl { background: var(--accent); color: var(--accent-ink); padding: 0 .14em; border-radius: 10px; -webkit-text-stroke: 0; }
+.footage .ftxt .w.it { font-family: "ReelSerif", serif; font-style: italic; font-weight: 400; color: var(--serif); }
+.footage .credit { position: absolute; right: 30px; bottom: 300px; font-size: 22px; opacity: .55; font-weight: 500; }

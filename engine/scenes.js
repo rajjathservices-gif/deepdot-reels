@@ -166,4 +166,68 @@
       { sel: '.sub', at: s.subAt ?? .6, dur: .4, from: { opacity: 0 }, to: { opacity: 1 } },
     ],
   });
+  /* Full-screen real footage or photo (Pexels/Wikimedia via tools/fetch_media.py).
+     {src: "assets/x.webm" | "assets/x.jpg", text, textTop, textAt, zoom:[from,to], pan:[fromX,toX], dim, credit, rate, offset} */
+  T.footage = (s, ctx) => {
+    const src = ctx.asset(s.src), isVid = /\.(webm|mp4|mov)$/i.test(s.src);
+    const z = s.zoom || [1.06, 1.18], pan = s.pan || [0, 0];
+    return {
+      html: `<div class="footage"><div class="mv" style="position:absolute;inset:0">${isVid
+          ? `<video src="${src}" muted playsinline preload="auto" data-rate="${s.rate || 1}" data-offset="${s.offset || 0}"></video>`
+          : `<img src="${src}">`}</div>
+        <div class="shade" style="opacity:${s.dim ?? 1}"></div>
+        ${s.text ? `<div class="ftxt" style="top:${s.textTop ?? 560}px">${md(s.text)}</div>` : ''}
+        ${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}</div>`,
+      anims: [
+        { sel: '.mv', at: 0, dur: ctx.dur + .3, ease: 'linear', from: { scale: z[0], x: pan[0] }, to: { scale: z[1], x: pan[1] } },
+        { sel: '.ftxt .w', at: s.textAt ?? .05, dur: .35, ease: 'back', stagger: .06, from: { opacity: 0, y: 40, scale: .7 }, to: { opacity: 1, y: 0, scale: 1 } },
+      ],
+    };
+  };
+  /* Ready-made effects any scene can carry: "fx": [{"type": "heat", "at": "w:heat", "until": "w:stopped"}, ...]
+     types: heat (orange glow + heat waves + sparks), sparks, cold (blue frost), red (red alert tint),
+            dark (fade to dark), flip (turns the scene's main picture upside down and drops it), dust (floating particles)
+     at / until: cues like any anim ("w:word", seconds, "end-0.5"). */
+  R.buildFx = (list, ctx) => {
+    let html = '', anims = [], seed = 11;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    list.forEach((f, k) => {
+      const c = `fx${k}`, at = f.at ?? 0, until = f.until;
+      const on = (sel, to = 1, d = .8) => anims.push({ sel, at, dur: d, ease: 'inOut', from: { opacity: 0 }, to: { opacity: to } });
+      const off = (sel, d = .5) => until !== undefined && anims.push({ sel, at: until, dur: d, to: { opacity: 0 } });
+      const sparks = (cls, n, cols) => {
+        let h = '';
+        for (let i = 0; i < n; i++) h += `<circle class="${cls}" cx="${(200 + rnd() * 680) | 0}" cy="${(950 + rnd() * 400) | 0}" r="${[7, 9, 11, 13][(rnd() * 4) | 0]}" fill="${cols[(rnd() * cols.length) | 0]}" style="filter:drop-shadow(0 0 10px ${cols[0]})"/>`;
+        anims.push({ sel: `.${cls}`, at: 0, dur: .01, from: { opacity: 0 }, to: { opacity: 0 } });
+        anims.push({ sel: `.${cls}`, at, dur: 2.2, ease: 'out', stagger: .05, from: { opacity: 1, y: 0, x: 0 }, to: { opacity: 0, y: -700, x: 60 } });
+        return h;
+      };
+      if (f.type === 'heat') {
+        let waves = '';
+        for (let i = 0; i < 6; i++) waves += `<path class="${c}w" d="M${330 + i * 80} 1150 q 18 -40 0 -80 q -18 -40 0 -80 q 18 -40 0 -80" stroke="#ffd0a0" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+        html += `<div class="${c}g" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 50% 58%,rgba(255,120,30,.95),rgba(255,60,20,.55) 45%,rgba(120,0,0,0) 80%);mix-blend-mode:screen;opacity:0"></div>
+          <svg width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none">${waves}${sparks(c + 's', 30, ['#ffb02e', '#ffd92e', '#ff7a3d', '#fff1a8'])}</svg>`;
+        on(`.${c}g`, .95, 1.2); off(`.${c}g`);
+        anims.push({ sel: `.${c}w`, at: 0, dur: .01, from: { opacity: 0 }, to: { opacity: 0 } });
+        anims.push({ sel: `.${c}w`, at, dur: .4, stagger: .12, to: { opacity: .7 } });
+        anims.push({ sel: `.${c}w`, at, dur: 3, ease: 'linear', stagger: .12, from: { y: 0 }, to: { y: -260 } });
+        off(`.${c}w`, .4);
+      } else if (f.type === 'sparks') {
+        html += `<svg width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none">${sparks(c + 's', 30, f.colors || ['#ffd92e', '#fff1a8', '#ffb02e'])}</svg>`;
+      } else if (f.type === 'cold' || f.type === 'red' || f.type === 'dark') {
+        const bg = { cold: 'radial-gradient(80% 60% at 50% 50%,rgba(160,220,255,.15),rgba(40,120,220,.55))', red: '#8a0d00', dark: '#000' }[f.type];
+        const blend = { cold: 'screen', red: 'multiply', dark: 'normal' }[f.type];
+        html += `<div class="${c}" style="position:absolute;inset:0;pointer-events:none;background:${bg};mix-blend-mode:${blend};opacity:0"></div>`;
+        on(`.${c}`, f.amount ?? (f.type === 'dark' ? .7 : .6)); off(`.${c}`);
+      } else if (f.type === 'dust') {
+        let h = '';
+        for (let i = 0; i < 40; i++) h += `<circle class="${c}d" cx="${(rnd() * 1080) | 0}" cy="${(rnd() * 1920) | 0}" r="${(2 + rnd() * 4).toFixed(1)}" fill="#fff" opacity=".5"/>`;
+        html += `<svg width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none">${h}</svg>`;
+        anims.push({ sel: `.${c}d`, at, dur: ctx.dur, ease: 'linear', stagger: .02, from: { y: 0, x: 0 }, to: { y: -160, x: 40 } });
+      } else if (f.type === 'flip') {
+        anims.push({ sel: f.sel || '.mv, .kb, .art0', at, dur: .9, ease: 'inOut', from: { rotate: 0, scale: 1, y: 0 }, to: { rotate: 180, scale: .45, y: 420 } });
+      }
+    });
+    return { html, anims };
+  };
 })();

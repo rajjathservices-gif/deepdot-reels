@@ -49,7 +49,10 @@ reels/<slug>/
 ```
 Every scene accepts: `label` ({icon, text} top title, persists until changed, `null` to hide),
 `transition` (`pop` default | `slide` | `fade` | `cut`), `anims` (extra animations), `sfx` ([{at, name}]),
-`whoosh: false`.
+`whoosh: false`, `shake: ["word"]` (screen shake when that word is spoken), `flash: false`,
+`fx: [{"type": "heat", "at": "w:heat", "until": "w:stopped"}]` ready-made effects: heat (glow + heat waves + sparks), sparks, cold (frost tint), red (alert tint), dark, dust (floating particles), flip (turns the scene's main picture upside down and drops it).
+Per line: `"pause": 0.6` (silence before the line), `"say": "..."` (spoken text if different from caption).
+Reel level: `"music": false` to turn the music bed off, `"musicVolume": 0.32`, `"punch": false`, `"progress": false`.
 
 **Timing cues (`at`)**: seconds from scene start (`0.3`), the moment a word is spoken (`"w:everest"`,
 `"w:years#2"`, `"w:meters+0.3"`), or `"end-0.5"`. Use word cues so visuals hit on the voice.
@@ -66,6 +69,7 @@ Every scene accepts: `label` ({icon, text} top title, persists until changed, `n
 | `code` | `url`, `code`, `at`, `dur`, `strike:{at}` |
 | `card` | `url`, `text`, `mono` |
 | `tiles` | `header`, `tiles:[{text, at}]` |
+| `footage` | full-screen real video/photo: `src` (assets/x.webm or .jpg), `text`, `textTop`, `textAt`, `zoom:[from,to]`, `pan:[fromX,toX]`, `dim`, `offset` |
 | `media` | `src` (assets/x.png or .mp4), `box:[x,y,w,h]`, `badge`, `kenburns`, `rate`, `offset` |
 | `cta` | `pre`, `word`, `sub` |
 | `html` | `html` (raw HTML/SVG, 1080×1920 canvas) + `anims` — for custom diagrams |
@@ -88,6 +92,16 @@ If the person has Blender, render shots headless and use them as `media` scenes:
 `blender -b scene.blend -o //assets/shot_#### -F PNG -a` then `ffmpeg -i assets/shot_%04d.png -c:v libx264 -pix_fmt yuv420p assets/shot.mp4`.
 You can write the Blender Python scene script too (`blender -b -P make_shot.py`). Keep shots 9:16 or 4:5.
 
+## Self-review
+`python3 tools/review.py reels/<slug>` makes contact sheets of out.mp4 (every 0.75s, labelled with the spoken words) + scenes.txt. REVIEW.md is the checklist.
+
+## Real footage
+`python3 tools/fetch_media.py reels/<slug> "query" --name x` (needs PEXELS_API_KEY) downloads a free Pexels clip as assets/x.webm plus a preview jpg, and records credits.
+
+## Music
+Tracks in `engine/music/` (mp3/wav) are picked per reel and ducked under the voice automatically; `_tense.wav` is the built-in fallback.
+
 ## Voice
+`python3 tools/tts.py reels/<slug>`: free Edge neural voice, or ElevenLabs when ELEVENLABS_API_KEY is set.
 ElevenLabs or a self-recording both work. For exact word sync install `faster-whisper` (`pip install faster-whisper`);
 without it, align.py uses pause detection, which works well when lines are read with a short beat between them.
