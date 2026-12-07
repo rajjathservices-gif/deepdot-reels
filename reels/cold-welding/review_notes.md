@@ -1,6 +1,5 @@
 # Review notes
-- Fact fix: Galileo had 3 (not 4) stuck ribs of 18; line 9, graphic and shake updated (source: tribonet cold-welding page citing AMS 1994 paper).
-- Bigger hook blocks/headline, bigger rust and rib graphics to fill the empty middle of the frame.
-- Added fx: cold (title), red (stuck ribs), dust (gold). Added sfx: boom (hook "never", ending), thud (ribs), glitch (gold reveal).
-- post.json caption: removed exaggerated "gold is the easiest to fuse".
-- Re-ran tts, align, render.
+- Earlier pass: Galileo ribs fact fixed (3 of 18), bigger hook/graphics, fx + sfx added, post.json caption trimmed.
+- This pass: replaced the mostly-empty ESA "card" scene (line 10) with a big "never fully opened" title + sfx thud.
+- Swapped the `dark` fx on line 6 for `dust` so the "no air = no new coat" text is readable.
+- No text/pause changes, so no TTS re-run; post.json still matches.

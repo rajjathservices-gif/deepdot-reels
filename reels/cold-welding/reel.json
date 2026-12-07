@@ -232,7 +232,7 @@
     },
     "fx": [
      {
-      "type": "dark"
+      "type": "dust"
      }
     ],
     "html": "<div style='position:absolute;left:30px;top:380px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:167px;top:643px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:304px;top:906px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:441px;top:1169px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:578px;top:432px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:715px;top:695px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:852px;top:958px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:989px;top:1221px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:126px;top:484px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:263px;top:747px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:400px;top:1010px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:537px;top:1273px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:674px;top:536px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:811px;top:799px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:948px;top:1062px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:85px;top:1325px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:222px;top:588px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:359px;top:851px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:496px;top:1114px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:633px;top:1377px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:770px;top:640px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:907px;top:903px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:44px;top:1166px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:181px;top:429px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:190px;top:560px;width:700px;height:200px;border-radius:22px;background:linear-gradient(#cfd6e3,#8e99ad)'></div><div style='position:absolute;left:190px;top:790px;width:700px;height:200px;border-radius:22px;background:linear-gradient(#cfd6e3,#8e99ad)'></div><div class='ox' style='position:absolute;left:190px;top:762px;width:700px;height:26px;background:#ff8a3d;border-radius:12px'></div><div class='t' style='position:absolute;left:0;width:1080px;top:1050px;text-align:center;font-size:66px;font-weight:800'>no air = no new coat</div>",
@@ -393,14 +393,21 @@
   {
    "text": "It never fully opened. ESA lists it as a cold welding case.",
    "scene": {
-    "type": "card",
+    "type": "title",
     "label": {
      "icon": "📄",
      "text": "ESA research paper"
     },
-    "url": "esa.int",
-    "text": "Galileo's antenna, 1991.\nMetal parts stuck in vacuum.",
-    "mono": false
+    "title": "*never* fully opened",
+    "sub": "ESA lists it as a cold welding case",
+    "size": 120,
+    "subAt": "w:ESA",
+    "sfx": [
+     {
+      "at": "w:never",
+      "name": "thud"
+     }
+    ]
    }
   },
   {
