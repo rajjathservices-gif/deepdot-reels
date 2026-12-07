@@ -1,0 +1,464 @@
+{
+ "handle": "@deepdot.facts",
+ "title": "Why metal fuses in space",
+ "slug": "cold-welding",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Cold_welding",
+  "https://www.esa.int/About_Us/ESA_Publications/STM-279_Assessment_of_the_Cold_Welding_between_Separable_Contact_due_to_Impact_and_Fretting_under_Vacuum",
+  "https://www.jpl.nasa.gov/news/galileo-antenna-deployment-problem-under-analysis/",
+  "https://appel.nasa.gov/2011/05/13/galileos-rocky-road-to-jupiter/"
+ ],
+ "lines": [
+  {
+   "text": "Two metal pieces touch in space. They *never* let go.",
+   "scene": {
+    "type": "html",
+    "label": null,
+    "transition": "fade",
+    "shake": [
+     "never"
+    ],
+    "html": "<div style='position:absolute;left:30px;top:380px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:167px;top:643px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:304px;top:906px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:441px;top:1169px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:578px;top:432px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:715px;top:695px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:852px;top:958px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:989px;top:1221px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:126px;top:484px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:263px;top:747px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:400px;top:1010px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:537px;top:1273px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:674px;top:536px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:811px;top:799px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:948px;top:1062px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:85px;top:1325px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:222px;top:588px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:359px;top:851px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:496px;top:1114px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:633px;top:1377px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:770px;top:700px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:907px;top:903px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:44px;top:1166px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:181px;top:429px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div class='a' style='position:absolute;left:110px;top:640px;width:420px;height:560px;border-radius:22px;background:linear-gradient(135deg,#d7dde8,#8e99ad);box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)'></div><div class='b' style='position:absolute;left:640px;top:640px;width:420px;height:560px;border-radius:22px;background:linear-gradient(135deg,#d7dde8,#8e99ad);box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)'></div><div class='h' style='position:absolute;left:60px;width:960px;top:420px;text-align:center;font-size:100px;font-weight:900;line-height:1.05'>TOUCH IN SPACE.<br>NEVER LET GO.</div><div class='fl' style='position:absolute;left:535px;top:620px;width:10px;height:370px;background:#fff;opacity:0;filter:blur(6px)'></div>",
+    "anims": [
+     {
+      "sel": ".a",
+      "at": 0.2,
+      "dur": 1.2,
+      "ease": "inOut",
+      "from": {
+       "x": -200
+      },
+      "to": {
+       "x": 170
+      }
+     },
+     {
+      "sel": ".b",
+      "at": 0.2,
+      "dur": 1.2,
+      "ease": "inOut",
+      "from": {
+       "x": 200
+      },
+      "to": {
+       "x": -170
+      }
+     },
+     {
+      "sel": ".fl",
+      "at": 1.3,
+      "dur": 0.5,
+      "ease": "out",
+      "from": {
+       "opacity": 1
+      },
+      "to": {
+       "opacity": 0
+      }
+     },
+     {
+      "sel": ".h",
+      "at": 0.0,
+      "dur": 0.4,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "scale": 0.8
+      },
+      "to": {
+       "opacity": 1,
+       "scale": 1
+      }
+     }
+    ],
+    "sfx": [
+     {
+      "at": "w:never",
+      "name": "boom"
+     }
+    ]
+   }
+  },
+  {
+   "text": "No glue. No heat. *No* weld.",
+   "scene": {
+    "type": "html",
+    "label": {
+     "icon": "🚫",
+     "text": "No help needed"
+    },
+    "html": "<div class='w0' style='position:absolute;left:0;width:1080px;top:560px;text-align:center;font-size:110px;font-weight:900'>🧴 no glue</div><div class='w1' style='position:absolute;left:0;width:1080px;top:750px;text-align:center;font-size:110px;font-weight:900'>🔥 no heat</div><div class='w2' style='position:absolute;left:0;width:1080px;top:940px;text-align:center;font-size:110px;font-weight:900'>⚡ no weld</div>",
+    "anims": [
+     {
+      "sel": ".w0",
+      "at": 0.1,
+      "dur": 0.4,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "scale": 0.6
+      },
+      "to": {
+       "opacity": 1,
+       "scale": 1
+      }
+     },
+     {
+      "sel": ".w1",
+      "at": "w:heat",
+      "dur": 0.4,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "scale": 0.6
+      },
+      "to": {
+       "opacity": 1,
+       "scale": 1
+      }
+     },
+     {
+      "sel": ".w2",
+      "at": "w:weld",
+      "dur": 0.4,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "scale": 0.6
+      },
+      "to": {
+       "opacity": 1,
+       "scale": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "text": "It's called *cold welding.*",
+   "pause": 0.4,
+   "scene": {
+    "type": "title",
+    "label": {
+     "icon": "🧊",
+     "text": "Cold welding"
+    },
+    "title": "*cold* welding",
+    "sub": "metal fuses with zero heat",
+    "size": 130,
+    "subAt": "w:welding",
+    "fx": [
+     {
+      "type": "cold"
+     }
+    ]
+   }
+  },
+  {
+   "text": "On Earth, every metal wears an invisible coat of _rust._",
+   "scene": {
+    "type": "html",
+    "label": {
+     "icon": "🛡️",
+     "text": "The invisible coat"
+    },
+    "html": "<div class='m' style='position:absolute;left:140px;top:620px;width:800px;height:420px;border-radius:26px;background:linear-gradient(#cfd6e3,#8e99ad)'></div><div class='ox' style='position:absolute;left:140px;top:600px;width:800px;height:34px;border-radius:20px;background:#ff8a3d;opacity:.9'></div><div class='t' style='position:absolute;left:0;width:1080px;top:1100px;text-align:center;font-size:62px;font-weight:800'>oxide layer</div>",
+    "anims": [
+     {
+      "sel": ".ox",
+      "at": 0.3,
+      "dur": 0.6,
+      "ease": "out",
+      "from": {
+       "opacity": 0,
+       "y": -40
+      },
+      "to": {
+       "opacity": 0.9,
+       "y": 0
+      }
+     },
+     {
+      "sel": ".t",
+      "at": 0.7,
+      "dur": 0.5,
+      "ease": "out",
+      "from": {
+       "opacity": 0,
+       "y": 30
+      },
+      "to": {
+       "opacity": 1,
+       "y": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "text": "It keeps pieces *apart.*",
+   "scene": {
+    "type": "html",
+    "label": {
+     "icon": "🧱",
+     "text": "Coat keeps them apart"
+    },
+    "html": "<div style='position:absolute;left:190px;top:560px;width:700px;height:200px;border-radius:22px;background:linear-gradient(#cfd6e3,#8e99ad)'></div><div style='position:absolute;left:190px;top:790px;width:700px;height:200px;border-radius:22px;background:linear-gradient(#cfd6e3,#8e99ad)'></div><div class='ox' style='position:absolute;left:190px;top:762px;width:700px;height:26px;background:#ff8a3d;border-radius:12px'></div>",
+    "anims": [
+     {
+      "sel": ".ox",
+      "at": 0.2,
+      "dur": 0.4,
+      "ease": "out",
+      "from": {
+       "opacity": 0,
+       "scaleX": 0.2
+      },
+      "to": {
+       "opacity": 1,
+       "scaleX": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "text": "In space, it gets *scraped off.* And nothing grows back.",
+   "scene": {
+    "type": "html",
+    "label": {
+     "icon": "🌌",
+     "text": "No air, no coat"
+    },
+    "fx": [
+     {
+      "type": "dark"
+     }
+    ],
+    "html": "<div style='position:absolute;left:30px;top:380px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:167px;top:643px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:304px;top:906px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:441px;top:1169px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:578px;top:432px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:715px;top:695px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:852px;top:958px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:989px;top:1221px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:126px;top:484px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:263px;top:747px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:400px;top:1010px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:537px;top:1273px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:674px;top:536px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:811px;top:799px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:948px;top:1062px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:85px;top:1325px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:222px;top:588px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:359px;top:851px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:496px;top:1114px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:633px;top:1377px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:770px;top:640px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:907px;top:903px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:44px;top:1166px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:181px;top:429px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:190px;top:560px;width:700px;height:200px;border-radius:22px;background:linear-gradient(#cfd6e3,#8e99ad)'></div><div style='position:absolute;left:190px;top:790px;width:700px;height:200px;border-radius:22px;background:linear-gradient(#cfd6e3,#8e99ad)'></div><div class='ox' style='position:absolute;left:190px;top:762px;width:700px;height:26px;background:#ff8a3d;border-radius:12px'></div><div class='t' style='position:absolute;left:0;width:1080px;top:1050px;text-align:center;font-size:66px;font-weight:800'>no air = no new coat</div>",
+    "anims": [
+     {
+      "sel": ".ox",
+      "at": 0.3,
+      "dur": 0.7,
+      "ease": "out",
+      "from": {
+       "opacity": 1,
+       "scaleX": 1
+      },
+      "to": {
+       "opacity": 0,
+       "scaleX": 0
+      }
+     },
+     {
+      "sel": ".t",
+      "at": 1.5,
+      "dur": 0.5,
+      "ease": "out",
+      "from": {
+       "opacity": 0
+      },
+      "to": {
+       "opacity": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "text": "Clean metal meets clean metal, and the atoms just *join.*",
+   "scene": {
+    "type": "html",
+    "label": {
+     "icon": "⚛️",
+     "text": "Atoms join"
+    },
+    "flash": false,
+    "html": "<div style='position:absolute;left:30px;top:380px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:167px;top:643px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:304px;top:906px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:441px;top:1169px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:578px;top:432px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:715px;top:695px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:852px;top:958px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:989px;top:1221px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:126px;top:484px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:263px;top:747px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:400px;top:1010px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:537px;top:1273px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:674px;top:536px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:811px;top:799px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:948px;top:1062px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:85px;top:1325px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:222px;top:588px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:359px;top:851px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:496px;top:1114px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:633px;top:1377px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:770px;top:640px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:907px;top:903px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:44px;top:1166px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7'></div><div style='position:absolute;left:181px;top:429px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.7'></div><div class='a' style='position:absolute;left:150px;top:600px;width:390px;height:400px;border-radius:22px 0 0 22px;background:linear-gradient(#d7dde8,#8e99ad)'></div><div class='b' style='position:absolute;left:540px;top:600px;width:390px;height:400px;border-radius:0 22px 22px 0;background:linear-gradient(#d7dde8,#8e99ad)'></div><div class='s' style='position:absolute;left:536px;top:600px;width:8px;height:400px;background:#2a55dd'></div>",
+    "anims": [
+     {
+      "sel": ".a",
+      "at": 0.1,
+      "dur": 0.7,
+      "ease": "out",
+      "from": {
+       "x": -120
+      },
+      "to": {
+       "x": 0
+      }
+     },
+     {
+      "sel": ".b",
+      "at": 0.1,
+      "dur": 0.7,
+      "ease": "out",
+      "from": {
+       "x": 120
+      },
+      "to": {
+       "x": 0
+      }
+     },
+     {
+      "sel": ".s",
+      "at": "w:join",
+      "dur": 0.5,
+      "ease": "out",
+      "from": {
+       "opacity": 1
+      },
+      "to": {
+       "opacity": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "text": "In 1991, NASA's Galileo tried to open its antenna.",
+   "scene": {
+    "type": "bignumber",
+    "label": {
+     "icon": "🛰️",
+     "text": "Galileo probe"
+    },
+    "value": 1991,
+    "from": 1900,
+    "comma": false,
+    "sub": "Galileo, bound for Jupiter",
+    "showAt": 0.1,
+    "at": 0.2,
+    "dur": 1.4
+   }
+  },
+  {
+   "text": "*3* of its 18 ribs stayed stuck.",
+   "scene": {
+    "type": "html",
+    "label": {
+     "icon": "☂️",
+     "text": "Antenna ribs"
+    },
+    "html": "<div class='g' style='position:absolute;left:110px;top:430px;width:860px;display:grid;grid-template-columns:repeat(6,1fr);gap:26px'><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='rs' style='height:190px;border-radius:18px;background:#ff4d4d'></div><div class='rs' style='height:190px;border-radius:18px;background:#ff4d4d'></div><div class='rs' style='height:190px;border-radius:18px;background:#ff4d4d'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div><div class='r' style='height:190px;border-radius:18px;background:#cfd6e3'></div></div><div class='t' style='position:absolute;left:0;width:1080px;top:1110px;text-align:center;font-size:130px;font-weight:900'>3 / 18</div>",
+    "anims": [
+     {
+      "sel": ".g div",
+      "at": 0.1,
+      "dur": 0.3,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "scale": 0.5
+      },
+      "to": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "stagger": 0.04
+     },
+     {
+      "sel": ".t",
+      "at": 0.8,
+      "dur": 0.4,
+      "ease": "back",
+      "from": {
+       "opacity": 0,
+       "scale": 0.6
+      },
+      "to": {
+       "opacity": 1,
+       "scale": 1
+      }
+     }
+    ],
+    "shake": [
+     "stuck"
+    ],
+    "fx": [
+     {
+      "type": "red",
+      "at": "w:stuck"
+     }
+    ],
+    "sfx": [
+     {
+      "at": "w:stuck",
+      "name": "thud"
+     }
+    ]
+   }
+  },
+  {
+   "text": "It never fully opened. ESA lists it as a cold welding case.",
+   "scene": {
+    "type": "card",
+    "label": {
+     "icon": "📄",
+     "text": "ESA research paper"
+    },
+    "url": "esa.int",
+    "text": "Galileo's antenna, 1991.\nMetal parts stuck in vacuum.",
+    "mono": false
+   }
+  },
+  {
+   "text": "Even stranger? *Gold* never grows that coat. Not even here.",
+   "pause": 0.6,
+   "scene": {
+    "type": "title",
+    "label": {
+     "icon": "🥇",
+     "text": "Gold"
+    },
+    "title": "*gold* never rusts",
+    "sub": "no oxide coat. even on Earth.",
+    "size": 130,
+    "subAt": "w:Not",
+    "sfx": [
+     {
+      "at": "w:Gold",
+      "name": "glitch"
+     }
+    ],
+    "fx": [
+     {
+      "type": "dust"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Up there, touching can mean _forever._ And that's why…",
+   "scene": {
+    "type": "title",
+    "label": null,
+    "title": "touch = _forever_",
+    "size": 130,
+    "fx": [
+     {
+      "type": "cold"
+     }
+    ],
+    "sfx": [
+     {
+      "at": 0.1,
+      "name": "boom"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Follow for more facts that sound fake.",
+   "scene": {
+    "type": "cta",
+    "label": null,
+    "pre": "follow for more",
+    "word": "@deepdot.facts",
+    "size": 100,
+    "sub": "facts that sound *fake*"
+   }
+  }
+ ]
+}
