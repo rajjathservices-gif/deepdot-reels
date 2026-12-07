@@ -72,3 +72,10 @@ body { font-family: "Reel", "Noto Color Emoji", sans-serif; color: var(--ink); -
 .footage .ftxt .w.hl { background: var(--accent); color: var(--accent-ink); padding: 0 .14em; border-radius: 10px; -webkit-text-stroke: 0; }
 .footage .ftxt .w.it { font-family: "ReelSerif", serif; font-style: italic; font-weight: 400; color: var(--serif); }
 .footage .credit { position: absolute; right: 30px; bottom: 300px; font-size: 22px; opacity: .55; font-weight: 500; }
+
+/* ---- look: space ---- */
+#stage.look-space { background: radial-gradient(120% 70% at 50% 35%, #141a3a 0%, #070915 55%, #02030a 100%); }
+#stage.look-space #grid { display: none; }
+#stage.look-space #vignette { background: radial-gradient(90% 70% at 50% 45%, transparent 50%, rgba(0,0,0,.6)); }
+#stage.look-space .label .ic { background: rgba(255,255,255,.1); box-shadow: 0 0 24px rgba(124,243,255,.25); }
+#stage.look-space .glow { text-shadow: 0 0 30px rgba(124,243,255,.55), 0 6px 30px rgba(0,0,0,.6); }

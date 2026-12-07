@@ -48,26 +48,30 @@ Put source URLs in reel.json `sources`.
 - Numbers as digits ("2,000 years", "470 degrees Celsius"). No symbols like ~ ° / & in text.
   Use `"say"` only if the voice must read something differently from the caption.
 
-## 4. Visuals: real footage first, something new every 1.5-2.5 seconds
-- Use REAL footage for most scenes: `python3 tools/fetch_media.py reels/<slug> "<query>" --name <name>`
-  (add `--kind photo` for a photo, `--pick 2` for another result, `--seconds 4` to trim).
-  It saves `assets/<name>.webm` (or .jpg) plus a `.jpg` preview: Read the preview and make sure it really
-  shows what the line says. Wrong or generic shot? Try another query or pick. Use specific queries
-  ("cracked desert ground aerial", "lava flowing at night") rather than one-word ones.
-- Wikimedia Commons photos are fine for specific real places/objects: download with curl from
-  upload.wikimedia.org into assets/, and add author + license to credits.
-- Scene mix: mostly `footage` scenes (with short `text` on the hook scene and on big reveals),
-  plus 2-3 graphic scenes for numbers and comparisons (`bignumber`, `bars`, `meter`, `circles`)
-  so the key numbers land visually. Drawn SVG illustrations only when no footage fits.
-- Several lines can share one scene, but change the scene or the shot at least every 2.5 seconds.
-  Long single scenes feel dead.
+## 4. Visuals: hand-built, illustrated, never a plain template
+The owner did NOT like reels made of flat text cards on a plain blue background. Every reel must look like
+examples/fact_coldwelding.py (space look, drawn objects that move) — open and read that file first.
+- Write `reels/<slug>/build.py` (copy examples/fact_coldwelding.py) and run it to produce reel.json.
+  Every scene is `"type": "html"` with a big SVG drawing of the actual thing the line talks about
+  (the planet, the animal, the machine, atoms, a probe, a cut-away…), built from gradients and shapes,
+  that MOVES with the words (word cues). Text cards alone are not allowed except the CTA.
+- Look: `"look": "space"` (dark starfield) for space, physics, chemistry, mystery and most science topics.
+  Pick a NEW accent colour every day (check the last reels in HISTORY.md), e.g. violet #c9a7ff,
+  orange #ffb547, cyan #7cf3ff, lime #b6ff6b, pink #ff8fd1, gold #ffd166. Never reuse yesterday's.
+  The plain default (blue) look is not allowed.
+- Make gradient ids unique per scene (copy the IDS loop at the end of the example).
+- Fill the frame: the main drawing should cover roughly y 500–1250 at 1080 wide. Keep the caption band
+  (y ≈ 1300–1460) clear of important details and on-screen pills.
+- Real photos: only if PEXELS_API_KEY works (`python3 tools/fetch_media.py …`; if it says no key, skip it)
+  or a Wikimedia Commons photo of a specific real object (curl from upload.wikimedia.org, credit it).
+- Change the scene or the motion at least every 2.5 seconds. Long still scenes feel dead.
 - SHOW what each line says: use `fx` (heat, cold, red, dark, dust, sparks, flip; see CLAUDE.md) so the picture reacts to the words, e.g. `"fx": [{"type": "heat", "at": "w:heat"}]`.
 - `"shake": ["word"]` on the scene with the biggest shock word. Highlighted words already get a zoom punch.
-- First scene: `footage` with the hook as big `text` (`"textTop": 520`), so the first frame already
-  says something intriguing even with the sound off.
-- Last scene: `{"type":"cta","label":null,"pre":"follow for more","word":"@deepdot.facts","size":100,"sub":"facts that sound *fake*"}`.
+- First scene: the hook as big text at the top AND the drawing, fully visible on frame 0.
+- Last scene: `{"type":"cta","label":null,"pre":"follow for more","word":"@deepdot.facts","size":100,"sub":"facts that sound *fake*"}` (all fields required).
 - Sound design is automatic (music bed, whoosh on cuts, riser and boom on highlighted numbers).
-  Add `"sfx": [{"at": "w:word", "name": "glitch"}]` on one or two "wait, what?" moments.
+  Add `"sfx": [{"at": "w:word", "name": "thud"}]` (names: whoosh pop tick riser thud boom glitch) on one or two "wait, what?" moments.
+- Facts: when a cause is debated, say "scientists suspect…" instead of stating it as certain.
 
 ## 5. Check your work (do not skip)
 Run `python3 tools/align.py reels/<slug> --estimate`, then render stills at the middle of EVERY scene:

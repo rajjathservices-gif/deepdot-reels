@@ -13,7 +13,9 @@ Up to 2 rounds of fixes. Be honest: "fine" is not good enough; every second must
    - **Show the meaning:** for every line, does the picture SHOW what the words say at that moment?
      Heat → glow/sparks (`fx` heat). Cold → frost (`fx` cold). Danger/ending → `fx` red or dark.
      Flipping/falling → `fx` flip. Space/dust/age → `fx` dust. Size/number → a comparison graphic.
-     A real place/thing → real footage or photo of it. Generic or mismatched shots are not OK.
+     A real place/thing → a detailed drawing of it (or a real photo if one is available). Generic or mismatched visuals are not OK.
+   - **Style:** does it look like examples/fact_coldwelding.py (dark space look, big drawn objects that move)?
+     Flat text cards on a plain background or a reused accent colour from yesterday = must fix.
    - **Dead moments:** any frame that is mostly empty, any shot held longer than ~2.5s without a change,
      any graphic that hasn't appeared yet while its line is being spoken.
    - **Readability:** captions and on-screen text readable, not covering the subject, nothing cut off.
@@ -23,8 +25,8 @@ Up to 2 rounds of fixes. Be honest: "fine" is not good enough; every second must
    - **Facts:** nothing exaggerated beyond the sources.
    - **Audio:** scenes.txt lists dead-silent gaps; a gap before the twist is good, others are not.
      Big reveals should have an `sfx` moment (glitch/boom) if they don't already.
-3. Fix the problems by editing `reels/<slug>/reel.json` (and fetching better footage with
-   `tools/fetch_media.py`, drawing SVGs, adding `fx`, `shake`, `anims`, `pause`).
+3. Fix the problems by editing `reels/<slug>/build.py` and re-running it (or reel.json if there is no build.py):
+   better drawings, `fx`, `shake`, `anims`, `pause`.
    - If you changed any line's `text`, `say` or `pause`: run `python3 tools/tts.py reels/<slug>` again.
    - Then `python3 tools/render.py reels/<slug>` to re-render out.mp4.
 4. Round 2 only if round 1 changed something: review the new render the same way.

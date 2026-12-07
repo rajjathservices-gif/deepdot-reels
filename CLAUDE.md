@@ -42,6 +42,7 @@ reels/<slug>/
 ```json
 { "title": "...", "slug": "...", "sources": ["..."],
   "theme": { "bg1": "#2a55dd", "bg2": "#3b6cf2", "accent": "#ffd92e" },   // optional
+  "look": "space",   // optional: "space" = dark starfield cinematic look (default = blue grid)
   "captions": true, "captionWords": 3, "handle": "@deepdot.facts",       // optional; handle = small watermark
   "lines": [
     { "text": "Spoken line with *highlight*.", "scene": { "type": "...", ... } },
