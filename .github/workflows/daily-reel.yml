@@ -1,7 +1,6 @@
 name: Daily reel
 on:
-  schedule:
-    - cron: "0 2 * * *"
+  # Started every morning by cron-job.org (GitHub's own schedule was late or skipped)
   workflow_dispatch: {}
 permissions:
   contents: write
