@@ -88,27 +88,34 @@ def main():
     spoken = [s if re.search(r"[.!?,…]$", s) else s + "." for s in spoken]
 
     tmp = pathlib.Path(tempfile.mkdtemp())
-    pieces, all_words, cursor = [], [], 0.0
+
+    def synth(use_key):
+        """Voice every line with ONE engine. Raises if ElevenLabs fails, so the whole reel can be redone."""
+        pieces, all_words, cursor = [], [], 0.0
+        for i, (line, text) in enumerate(zip(lines, spoken)):
+            gap = float(line.get("pause", 0.12 if i else 0.15))
+            if gap > 0:
+                sil = tmp / f"sil{i}.wav"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{gap:.3f}", str(sil)], check=True)
+                pieces.append(sil); cursor += gap
+            mp3 = tmp / f"l{i}.mp3"
+            ws = eleven_line(text, mp3, use_key) if use_key else asyncio.run(edge_line(text, voice, rate, mp3))
+            wav = tmp / f"l{i}.wav"; to_wav(mp3, wav)
+            d = dur(wav)
+            all_words += [(w, s + cursor, e + cursor) for w, s, e in ws]
+            pieces.append(wav); cursor += d
+        return pieces, all_words
+
     engine = "elevenlabs" if key else "edge-tts"
-    for i, (line, text) in enumerate(zip(lines, spoken)):
-        gap = float(line.get("pause", 0.12 if i else 0.15))
-        if gap > 0:
-            sil = tmp / f"sil{i}.wav"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{gap:.3f}", str(sil)], check=True)
-            pieces.append(sil); cursor += gap
-        mp3 = tmp / f"l{i}.mp3"
-        if key:
-            try:
-                ws = eleven_line(text, mp3, key)
-            except Exception as e:  # fall back for this run if ElevenLabs fails
-                print(f"ElevenLabs failed ({e}); using the free voice"); key = ""; engine = "edge-tts"
-                ws = asyncio.run(edge_line(text, voice, rate, mp3))
-        else:
-            ws = asyncio.run(edge_line(text, voice, rate, mp3))
-        wav = tmp / f"l{i}.wav"; to_wav(mp3, wav)
-        d = dur(wav)
-        all_words += [(w, s + cursor, e + cursor) for w, s, e in ws]
-        pieces.append(wav); cursor += d
+    try:
+        pieces, all_words = synth(key)
+    except Exception as e:
+        if not key:
+            raise
+        # ElevenLabs failed (e.g. out of characters): redo the WHOLE reel with the free voice, so voices never mix
+        print(f"ElevenLabs failed ({e}); voicing the whole reel with the free voice instead")
+        engine = "edge-tts"
+        pieces, all_words = synth("")
     lst = tmp / "list.txt"
     lst.write_text("".join(f"file '{p}'\n" for p in pieces))
     out = reel / "voice.mp3"
