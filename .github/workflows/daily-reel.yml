@@ -62,16 +62,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -x
           git config user.name "deepdot-bot"
           git config user.email "deepdot-bot@users.noreply.github.com"
           rm -f "reels/$SLUG/out.mp4" "reels/$SLUG/draft.mp4" "reels/$SLUG/sfx.wav"
           rm -rf "reels/$SLUG/stills" "reels/$SLUG/review"
           rm -f reels/_trends.txt
           rm -f reels/$SLUG/assets/*.webm reels/$SLUG/assets/*_src.mp4 reels/$SLUG/assets/*.jpg
-          git add reels
-          git commit -m "Reel: $SLUG"
-          git push
+          # 1) Publish the video first, so the reel is never lost
           TAG="reel-$(date -u +%Y-%m-%d)-$SLUG"
+          if gh release view "$TAG" >/dev/null 2>&1; then TAG="$TAG-$(date -u +%H%M)"; fi
           gh release create "$TAG" "$SLUG.mp4" "reels/$SLUG/post.json" \
+            --target main \
             --title "$(date -u +%Y-%m-%d): $SLUG" \
             --notes "Daily reel. Video: $SLUG.mp4. Caption and titles: post.json"
+          # 2) Then save the reel files to the repo (retry if main moved)
+          git add reels
+          git commit -m "Reel: $SLUG" || echo "Nothing new to commit"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          echo "::warning::Could not push the reel files, but the video release was published."
