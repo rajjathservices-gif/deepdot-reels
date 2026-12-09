@@ -5,3 +5,4 @@
 2026-12-09 | vulcan-point | Vulcan Point: island in a lake on an island in a lake on an island (Taal, Philippines)
 2026-12-06 | blackhole-fall | Skit: falling into a black hole (spaghettification)
 2026-12-07 | venus-hell | Venus: hottest planet, acid clouds, crushing pressure
+2026-12-09 | pando-tree | Pando: 47,000 aspen trunks that are one clone (Utah)
